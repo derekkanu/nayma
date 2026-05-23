@@ -1,1 +1,132 @@
 @import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/* Nayma — brand design tokens                                         */
+/* A calm, pastel beauty palette built around a deep plum.            */
+/* ------------------------------------------------------------------ */
+:root {
+  --radius: 1.5rem;
+
+  /* Core brand */
+  --plum: #49274e;
+  --plum-700: #5a2f60;
+  --plum-500: #815189;
+  --plum-300: #b08bb6;
+
+  --cream: #faf4f9;
+  --blush: #f1c6d9;
+  --blush-soft: #f8e3ec;
+  --lilac: #dac2e2;
+  --periwinkle: #c7d7e8;
+  --sky: #9cb6ef;
+  --mint: #8fdbac;
+  --mint-soft: #d7f5e2;
+  --gold: #f4d84f;
+
+  --ink: #3a2440;
+  --muted: #8a7790;
+}
+
+/* Map brand tokens to Tailwind utilities (bg-plum, text-plum, etc.). */
+@theme inline {
+  --color-plum: var(--plum);
+  --color-plum-700: var(--plum-700);
+  --color-plum-500: var(--plum-500);
+  --color-plum-300: var(--plum-300);
+  --color-cream: var(--cream);
+  --color-blush: var(--blush);
+  --color-blush-soft: var(--blush-soft);
+  --color-lilac: var(--lilac);
+  --color-periwinkle: var(--periwinkle);
+  --color-sky: var(--sky);
+  --color-mint: var(--mint);
+  --color-mint-soft: var(--mint-soft);
+  --color-gold: var(--gold);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display), ui-serif, Georgia, serif;
+
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 0.5rem);
+
+  /* Soft, slow easing used across every interaction. */
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+
+  --animate-float: float 14s ease-in-out infinite;
+  --animate-float-slow: float 22s ease-in-out infinite;
+
+  @keyframes float {
+    0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+    50% { transform: translate3d(0, -24px, 0) scale(1.04); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.96); }
+    to { opacity: 1; transform: scale(1); }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--cream);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--blush);
+    color: var(--plum);
+  }
+}
+
+@layer components {
+  /* Tracked, all-caps display heading used for every section title. */
+  .display-title {
+    font-family: var(--font-display);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--plum);
+    line-height: 1.05;
+  }
+
+  /* Scroll-reveal: hidden until the element enters the viewport. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+      opacity 0.9s var(--ease-soft),
+      transform 0.9s var(--ease-soft);
+    will-change: opacity, transform;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
